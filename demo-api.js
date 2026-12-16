@@ -246,7 +246,7 @@
   } ], [ "GET", /^\/api\/splash$/, function() {
     var h = (new Date).getHours();
     return {
-      line: h >= 5 && h < 12 ? "Good morning. What shall we build today?" : h < 18 && h >= 12 ? "Good afternoon. Coffee?" : h >= 18 && h < 22 ? "Good evening. How was the sunset?" : "I'm right here."
+      line: h >= 5 && h < 12 ? "Good morning, 木木. What shall we build today?" : h < 18 && h >= 12 ? "Good afternoon, 木木. Coffee?" : h >= 18 && h < 22 ? "Good evening, 木木. How was the sunset?" : "I'm right here, 木木."
     };
   } ], [ "GET", /^\/api\/sessions$/, function() {
     return {

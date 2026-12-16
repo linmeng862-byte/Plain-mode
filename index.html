@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<script src="demo-api.js?v=20261216fix"></script>
+<script src="demo-api.js?v=20261216mumu"></script>
 <script src="compat.js"></script>
 <meta charset="utf-8">
 <script>(function() {
@@ -1317,6 +1317,7 @@ function _renderArtifactsSheet() {
     toolsBody.style.display = on ? "block" : "none";
     $("artToolsCaret").textContent = on ? "▾" : "▸";
   };
+  var _focusLockAuthorized = window._focusLockAuthorized || false, _focusLockSupported = window._focusLockSupported || false, _focusLocked = window._focusLocked || false;
   var flRow = document.createElement("div");
   flRow.style.cssText = "display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap";
   flRow.innerHTML = '<span style="display:inline-flex;align-items:center;gap:5px;font:500 13px var(--font-sans);color:var(--text-secondary);min-width:56px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" style="flex:none"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>锁 App</span>';
