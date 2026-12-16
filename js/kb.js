@@ -1,14 +1,14 @@
 console.log("[kb] v1 — 知识库");
 
 var _KB_COLORS = {
-  "一起": "#DA7756",
+  "我": "#E888AE",
   "Claude": "#5B8DEF",
-  "我": "#E58FB0",
-  "W": "#4FA37A",
-  "日记": "#A08C6E",
-  "记忆": "#9C7FD1",
-  "偏好": "#C9A53A",
-  "聊天": "#7FA8B8"
+  "W": "#4EA87A",
+  "偏好": "#E2B53A",
+  "一起": "#D97757",
+  "记忆": "#9B7ED8",
+  "日记": "#A68B6A",
+  "聊天": "#63A8B8"
 };
 
 var _kb = {
@@ -40,7 +40,37 @@ function _kbMarked() {
   return _kbMd;
 }
 
+function _initKbStyles() {
+  if (document.getElementById("kbStyles")) return;
+  var st = document.createElement("style");
+  st.id = "kbStyles";
+  st.textContent = [
+    "@keyframes kbCardIn{from{opacity:0;transform:translate3d(0,14px,0) scale(.976)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}",
+    "#kbPanel{--kb-card:color-mix(in srgb,var(--bg-surface,#F3EFE7) 42%,var(--bg-primary,#FBF7F0))}",
+    "#kbPanel .kb-hdr{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 14px) var(--page-pad) 12px;border-bottom:1px solid var(--border)}",
+    "#kbPanel .kb-eyebrow{font:600 9.5px/1 'Poppins',var(--font-sans);letter-spacing:.18em;text-transform:uppercase;color:var(--text-faint);margin-bottom:3px}",
+    "#kbPanel .kb-h1{margin:0;font:600 20px/1.15 'Poppins',var(--font-serif);color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+    "#kbPanel .kb-icon-btn{width:34px;height:34px;flex:0 0 auto;border:1px solid var(--border);background:var(--kb-card);color:var(--text-primary);cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:999px;transition:border-color .18s,transform .15s}",
+    "#kbPanel .kb-icon-btn:active{transform:scale(.94)}",
+    "#kbPanel .kb-icon-btn:hover{border-color:var(--border-strong)}",
+    "#kbPanel .kb-search-wrap{display:flex;align-items:center;gap:8px;padding:0 14px;height:42px;border-radius:999px;border:1px solid var(--border);background:var(--kb-card);transition:border-color .2s}",
+    "#kbPanel .kb-search-wrap:focus-within{border-color:var(--accent)}",
+    "#kbPanel .kb-search-inp{flex:1;border:0;outline:0;background:transparent;color:var(--text-primary);font:400 14.5px/1.3 var(--font-sans)}",
+    "#kbPanel .kb-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;cursor:pointer;font:500 12.5px/1 'Poppins',var(--font-sans);white-space:nowrap;border:1px solid var(--border);background:transparent;color:var(--text-secondary);transition:all .18s ease}",
+    "#kbPanel .kb-chip.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--text-primary)}",
+    "#kbPanel .kb-note-card{background:var(--kb-card);border:1px solid var(--border);border-radius:16px;padding:13px 15px;margin-bottom:10px;cursor:pointer;transition:border-color .18s,transform .16s;animation:kbCardIn .36s cubic-bezier(.22,1,.36,1) backwards}",
+    "#kbPanel .kb-note-card:hover{border-color:var(--border-strong)}",
+    "#kbPanel .kb-note-card:active{transform:scale(.988)}",
+    "#kbPanel .kb-note-meta{display:flex;align-items:center;gap:6px;font:600 10px/1 'Poppins',var(--font-sans);letter-spacing:.12em;text-transform:uppercase;color:var(--text-faint);margin-bottom:6px}",
+    "#kbPanel .kb-note-title{font:500 15px/1.35 'Poppins',var(--font-sans);color:var(--text-primary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+    "#kbPanel .kb-note-snip{margin-top:5px;font:italic 400 13px/1.55 'Lora',Georgia,var(--font-serif);color:var(--text-secondary);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}",
+    "#kbPanel .kb-graph-pill{position:absolute;left:16px;top:14px;padding:6px 11px;border-radius:999px;background:color-mix(in srgb,var(--bg-primary) 86%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--border);font:500 11px/1 'Poppins',var(--font-sans);letter-spacing:.06em;color:var(--text-secondary);pointer-events:none;animation:kbCardIn .4s ease backwards}"
+  ].join("\n");
+  document.head.appendChild(st);
+}
+
 function openKbPanel(link) {
+  _initKbStyles();
   var old = $("kbPanel");
   if (old) old.remove();
   var p = document.createElement("section");
@@ -91,8 +121,7 @@ function _kbBack() {
 }
 
 function _kbShellHTML() {
-  var btn = "width:34px;height:34px;flex:0 0 auto;border:none;background:transparent;color:var(--text-primary);" + "cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-full)";
-  return "" + '<header style="flex:0 0 auto;display:flex;align-items:center;gap:8px;' + 'padding:calc(env(safe-area-inset-top,0px) + 14px) var(--page-pad) 12px;border-bottom:1px solid var(--border)">' + '<button id="kbBack" aria-label="返回" style="' + btn + ';font-size:22px">‹</button>' + '<h1 id="kbTitle" style="flex:1;min-width:0;margin:0;font:600 var(--text-title)/1.2 var(--font-serif);' + 'white-space:nowrap;overflow:hidden;text-overflow:ellipsis">知识库</h1>' + '<button id="kbGraphBtn" aria-label="关系图" style="' + btn + '">' + '<svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">' + '<circle cx="5" cy="6" r="2.2"/><circle cx="15" cy="5" r="2.2"/><circle cx="10" cy="15" r="2.2"/>' + '<path d="M7 6.5l6-1M6 8l3 5M14 7l-3 6"/></svg></button>' + '<button id="kbNewBtn" aria-label="新建" style="' + btn + ';font-size:24px">+</button>' + "</header>" + '<div id="kbBody" style="flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;' + 'padding:12px var(--page-pad) calc(env(safe-area-inset-bottom,0px) + 28px)"></div>';
+  return "" + '<header class="kb-hdr">' + '<button id="kbBack" class="kb-icon-btn" aria-label="返回" style="font-size:20px">‹</button>' + '<div style="flex:1;min-width:0"><div class="kb-eyebrow">KNOWLEDGE BASE</div><h1 id="kbTitle" class="kb-h1">知识库</h1></div>' + '<button id="kbGraphBtn" class="kb-icon-btn" aria-label="关系图">' + '<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5">' + '<circle cx="5" cy="6" r="2.2"/><circle cx="15" cy="5" r="2.2"/><circle cx="10" cy="15" r="2.2"/>' + '<path d="M7 6.5l6-1M6 8l3 5M14 7l-3 6"/></svg></button>' + '<button id="kbNewBtn" class="kb-icon-btn" aria-label="新建" style="font-size:20px">+</button>' + "</header>" + '<div id="kbBody" style="flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;' + 'padding:12px var(--page-pad) calc(env(safe-area-inset-bottom,0px) + 28px)"></div>';
 }
 
 function _kbSetHeader(title, showNew) {
@@ -133,11 +162,11 @@ function _kbShowList() {
       tags[t] = (tags[t] || 0) + 1;
     });
   });
-  var html = '<input id="kbSearch" type="search" placeholder="搜标题和正文" value="' + escHtml(_kb.q) + '" style="width:100%;box-sizing:border-box;' + "padding:11px 14px;border-radius:var(--radius-md);border:1px solid var(--border);background:var(--bg-sunken);" + 'color:var(--text-primary);font:400 15px/1.3 var(--font-sans);outline:none">';
+  var html = '<div class="kb-search-wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-faint)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input id="kbSearch" class="kb-search-inp" type="search" placeholder="搜标题和正文" value="' + escHtml(_kb.q) + '"></div>';
   html += '<div style="display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none">';
-  html += '<span data-f="" style="' + _kbChip("全部", !_kb.folder) + '">全部 ' + _kb.list.length + "</span>";
+  html += '<span data-f="" class="kb-chip' + (!_kb.folder ? " on" : "") + '">全部 ' + _kb.list.length + "</span>";
   (_kb.folders || []).forEach(function(f) {
-    html += '<span data-f="' + escHtml(f) + '" style="' + _kbChip(f, _kb.folder === f) + '">' + '<i style="width:8px;height:8px;border-radius:50%;background:' + _KB_COLORS[f] + '"></i>' + escHtml(f) + " " + (counts[f] || 0) + "</span>";
+    html += '<span data-f="' + escHtml(f) + '" class="kb-chip' + (_kb.folder === f ? " on" : "") + '">' + '<i style="width:7px;height:7px;border-radius:50%;background:' + (_KB_COLORS[f] || "var(--accent)") + '"></i>' + escHtml(f) + " " + (counts[f] || 0) + "</span>";
   });
   html += "</div>";
   var tagNames = Object.keys(tags).sort(function(a, b) {
@@ -202,10 +231,12 @@ function _kbDrawRows(box, rows, withSnippet) {
     return;
   }
   box.innerHTML = "";
-  rows.forEach(function(n) {
+  rows.forEach(function(n, idx) {
     var el = document.createElement("div");
-    el.style.cssText = "padding:12px 2px;border-bottom:1px solid var(--border);cursor:pointer";
-    el.innerHTML = '<div style="display:flex;align-items:center;gap:8px">' + '<i style="flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:' + (_KB_COLORS[n.folder] || "#999") + '"></i>' + '<span style="flex:1;min-width:0;font:500 15px/1.4 var(--font-sans);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + escHtml(n.title) + "</span>" + '<span style="flex:0 0 auto;font:12px var(--font-sans);color:var(--text-faint)">' + escHtml(n.folder) + (n.updated ? " · " + escHtml(n.updated.slice(5, 10)) : "") + "</span></div>" + (withSnippet && n.snippet ? '<div style="margin:4px 0 0 16px;font:13px/1.5 var(--font-sans);color:var(--text-secondary);' + 'overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical">' + escHtml(n.snippet) + "</div>" : "");
+    el.className = "kb-note-card";
+    el.style.animationDelay = Math.min(idx, 10) * 45 + "ms";
+    var col = _KB_COLORS[n.folder] || "var(--accent)";
+    el.innerHTML = '<div class="kb-note-meta">' + '<i style="width:6px;height:6px;border-radius:50%;background:' + col + ';flex:none"></i>' + '<span>' + escHtml(n.folder) + (n.updated ? " · " + escHtml(n.updated.slice(5, 10)) : "") + '</span>' + '<span style="flex:1;height:1px;background:var(--border);margin-left:4px"></span>' + "</div>" + '<div class="kb-note-title">' + escHtml(n.title) + "</div>" + (n.snippet ? '<div class="kb-note-snip">' + escHtml(n.snippet) + "</div>" : "");
     el.onclick = function() {
       _kbOpen(n.folder + "/" + n.title);
     };
@@ -447,7 +478,7 @@ function _kbShowGraph() {
   body.style.padding = "0";
   body.innerHTML = "";
   var legend = document.createElement("div");
-  legend.style.cssText = "position:absolute;left:var(--page-pad);bottom:calc(env(safe-area-inset-bottom,0px) + 14px);display:flex;flex-wrap:wrap;gap:10px;" + "font:12px var(--font-sans);color:var(--text-secondary);pointer-events:none;max-width:calc(100% - 32px)";
+  legend.style.cssText = "position:absolute;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);display:flex;flex-wrap:wrap;justify-content:center;gap:8px 12px;" + "padding:8px 12px;border-radius:14px;background:rgba(250,249,245,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(0,0,0,.06);font:500 11.5px/1.2 var(--font-sans);color:var(--text-secondary);pointer-events:none";
   legend.innerHTML = Object.keys(_KB_COLORS).map(function(k) {
     return '<span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;background:' + _KB_COLORS[k] + '"></i>' + k + "</span>";
   }).join("") + "<span>◌ 还没写</span>";
@@ -463,6 +494,10 @@ function _kbShowGraph() {
       body.innerHTML = '<p style="margin:60px 20px;text-align:center;color:var(--text-faint);font:14px/1.7 var(--font-sans)">还没有笔记，图上是空的。</p>';
       return;
     }
+    var stat = document.createElement("div");
+    stat.className = "kb-graph-pill";
+    stat.textContent = g.nodes.length + " NODES · " + g.edges.length + " LINKS";
+    body.appendChild(stat);
     _kbGraphRun(cv, g);
   });
 }
@@ -486,17 +521,18 @@ function _kbGraphRun(cv, g) {
     deg[e.to] = (deg[e.to] || 0) + 1;
   });
   var nodes = g.nodes.map(function(n, i) {
-    var a = i * 2.4, r = 30 + 12 * Math.sqrt(i);
+    var a = i * 2.39996, r = 36 + 22 * Math.sqrt(i);
     var o = {
       id: n.id,
       title: n.title,
       folder: n.folder,
       kind: n.kind,
-      x: Math.cos(a) * r,
-      y: Math.sin(a) * r,
+      deg: deg[n.id] || 0,
+      x: Math.cos(a) * r * .88,
+      y: Math.sin(a) * r * 1.28,
       vx: 0,
       vy: 0,
-      r: 4 + Math.min(8, Math.sqrt(deg[n.id] || 0) * 2)
+      r: 5 + Math.min(8.5, Math.sqrt(deg[n.id] || 0) * 2.2)
     };
     byId[n.id] = o;
     return o;
@@ -511,47 +547,55 @@ function _kbGraphRun(cv, g) {
   });
   var view = {
     x: 0,
-    y: 0,
+    y: -52,
     k: 1
   }, alpha = 1, drag = null, hover = null;
   var css = getComputedStyle(document.documentElement);
-  var textCol = css.getPropertyValue("--text-secondary").trim() || "#888";
-  var lineCol = css.getPropertyValue("--border").trim() || "rgba(0,0,0,.12)";
-  function step() {
-    if (alpha > .005) {
-      for (var i = 0; i < nodes.length; i++) {
-        var a = nodes[i];
-        for (var j = i + 1; j < nodes.length; j++) {
-          var b = nodes[j], dx = b.x - a.x, dy = b.y - a.y, d2 = dx * dx + dy * dy + .01;
-          if (d2 > 9e4) continue;
-          var f = 900 / d2 * alpha, d = Math.sqrt(d2);
-          a.vx -= dx / d * f;
-          a.vy -= dy / d * f;
-          b.vx += dx / d * f;
-          b.vy += dy / d * f;
-        }
-        a.vx -= a.x * .004 * alpha;
-        a.vy -= a.y * .004 * alpha;
+  var isDark = document.documentElement.dataset.theme === "dark";
+  var textCol = css.getPropertyValue("--text-secondary").trim() || "#6b6a64";
+  var lineCol = isDark ? "rgba(255,255,255,.14)" : "rgba(20,20,19,.12)";
+  var haloCol = isDark ? "rgba(25,24,22,.88)" : "rgba(250,249,245,.92)";
+  var repulse = nodes.length > 12 ? 3500 : 1100;
+  var restLen = nodes.length > 12 ? 110 : 72;
+  function tickSim() {
+    for (var i = 0; i < nodes.length; i++) {
+      var a = nodes[i];
+      for (var j = i + 1; j < nodes.length; j++) {
+        var b = nodes[j], dx = b.x - a.x, dy = b.y - a.y, d2 = dx * dx + dy * dy + 1;
+        if (d2 > 14e4) continue;
+        var f = repulse / d2 * alpha, d = Math.sqrt(d2);
+        a.vx -= dx / d * f;
+        a.vy -= dy / d * f;
+        b.vx += dx / d * f;
+        b.vy += dy / d * f;
       }
-      edges.forEach(function(e) {
-        var dx = e.b.x - e.a.x, dy = e.b.y - e.a.y, d = Math.sqrt(dx * dx + dy * dy) || 1, f = (d - 70) * .02 * alpha;
-        e.a.vx += dx / d * f;
-        e.a.vy += dy / d * f;
-        e.b.vx -= dx / d * f;
-        e.b.vy -= dy / d * f;
-      });
-      nodes.forEach(function(n) {
-        if (drag && drag.node === n) {
-          n.vx = n.vy = 0;
-          return;
-        }
-        n.vx *= .6;
-        n.vy *= .6;
-        n.x += n.vx;
-        n.y += n.vy;
-      });
-      alpha *= .985;
+      a.vx -= a.x * .0062 * alpha;
+      a.vy -= a.y * .0031 * alpha;
     }
+    edges.forEach(function(e) {
+      var dx = e.b.x - e.a.x, dy = e.b.y - e.a.y, d = Math.sqrt(dx * dx + dy * dy) || 1, f = (d - restLen) * .022 * alpha;
+      e.a.vx += dx / d * f;
+      e.a.vy += dy / d * f;
+      e.b.vx -= dx / d * f;
+      e.b.vy -= dy / d * f;
+    });
+    var maxX = Math.max(120, W * .42), maxY = Math.max(180, H * .40);
+    nodes.forEach(function(n) {
+      if (drag && drag.node === n) {
+        n.vx = n.vy = 0;
+        return;
+      }
+      n.vx *= .58;
+      n.vy *= .58;
+      n.x = Math.max(-maxX, Math.min(maxX, n.x + n.vx));
+      n.y = Math.max(-maxY, Math.min(maxY, n.y + n.vy));
+    });
+    alpha *= .982;
+  }
+  for (var pre = 0; pre < 110; pre++) tickSim();
+  alpha = .28;
+  function step() {
+    if (alpha > .005) tickSim();
     draw();
     _kb.raf = requestAnimationFrame(step);
   }
@@ -586,23 +630,43 @@ function _kbGraphRun(cv, g) {
     nodes.forEach(function(n) {
       var p = toScreen(n), r = n.r * Math.max(.7, Math.min(1.6, view.k));
       var col = _KB_COLORS[n.folder] || "#999";
-      c.globalAlpha = focus && !near[n.id] ? .25 : 1;
-      c.beginPath();
-      c.arc(p[0], p[1], r, 0, Math.PI * 2);
-      if (n.kind === "missing") {
-        c.setLineDash([ 2, 2 ]);
-        c.strokeStyle = textCol;
-        c.stroke();
-        c.setLineDash([]);
-      } else {
+      var baseA = focus && !near[n.id] ? .25 : 1;
+      if (n.kind !== "missing" && n.deg >= 3) {
+        c.globalAlpha = baseA * .18;
+        c.beginPath();
+        c.arc(p[0], p[1], r + 5, 0, Math.PI * 2);
         c.fillStyle = col;
         c.fill();
       }
+      c.globalAlpha = baseA;
+      c.beginPath();
+      c.arc(p[0], p[1], r, 0, Math.PI * 2);
+      if (n.kind === "missing") {
+        c.setLineDash([ 2.5, 2.5 ]);
+        c.lineWidth = 1.4;
+        c.strokeStyle = col;
+        c.stroke();
+        c.setLineDash([]);
+        c.lineWidth = 1;
+      } else {
+        c.fillStyle = col;
+        c.fill();
+        c.lineWidth = 1.5;
+        c.strokeStyle = haloCol;
+        c.stroke();
+        c.lineWidth = 1;
+      }
       if (view.k > .7 || near[n.id]) {
-        c.fillStyle = textCol;
-        c.font = "12px " + (css.getPropertyValue("--font-sans") || "sans-serif");
+        var lbl = n.title.length > 10 ? n.title.slice(0, 9) + "…" : n.title;
+        c.font = "500 11px " + (css.getPropertyValue("--font-sans") || "sans-serif");
         c.textAlign = "center";
-        c.fillText(n.title.length > 16 ? n.title.slice(0, 15) + "…" : n.title, p[0], p[1] + r + 13);
+        c.lineWidth = 3;
+        c.lineJoin = "round";
+        c.strokeStyle = haloCol;
+        c.strokeText(lbl, p[0], p[1] + r + 12);
+        c.fillStyle = textCol;
+        c.fillText(lbl, p[0], p[1] + r + 12);
+        c.lineWidth = 1;
       }
       c.globalAlpha = 1;
     });

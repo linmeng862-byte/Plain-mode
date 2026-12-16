@@ -1,6 +1,32 @@
+
+.clawd-mini,.clawd-bulb,.clawd-on-card{display:none!important}
 .home-nav-item[data-page="travel"],.home-nav-item[data-page="mind"],#atrioBtn,#openRoomNav,#openCamera{display:none!important}
 #todoTopBtn,#ledgerTopBtn,#capsuleGroup .capsule-divider,#moreForest,#moreVinyl,#moreCoupons{display:none!important}
-.drawer-ombre-section>div:has(#chatWallBack),#chatWallFile{display:none!important}
+.drawer-ombre-section>div>div:has(#chatWallBack),#chatWallFile{display:none!important}
+html,body{overflow:hidden!important;max-width:100%!important}
+.topbar{padding-top:max(env(safe-area-inset-top),10px)!important;height:calc(max(env(safe-area-inset-top),10px) + 46px)!important}
+#diaryPanel,#booksPanel,#galleryPanel,#lettersPanel,#kbPanel,#searchPanel,#mcpPanel,#settingsPage{box-sizing:border-box!important;background-color:var(--bg-primary,#F6F4EF)!important}
+
+/* iOS 弹簧动效：全屏面板右进推入 + 轻量按压回弹 */
+@keyframes iosPanelPush{
+  from{opacity:0;transform:translate3d(28px,0,0) scale(.992)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+#diaryPanel.show,#booksPanel.show,#galleryPanel.show,#lettersPanel.show,
+#kbPanel,#searchPanel.show,#mcpPanel.show,#calendarPanel.show,
+#usagePanel.show,#momentsPanel.show,#settingsPage.show,
+#memoryPanel[style*="flex"]{
+  animation:iosPanelPush .38s cubic-bezier(.32,.72,0,1) both;
+  will-change:transform,opacity;
+}
+.mcp-card,.diary-card,.book-card,.kb-note-card,.mem-card,
+.music-card,.memory-save-card,.artifact-card{
+  transition:transform .16s cubic-bezier(.32,.72,0,1),border-color .2s ease!important;
+}
+.mcp-card:active,.diary-card:active,.book-card:active,.kb-note-card:active,.mem-card:active,
+.music-card:active,.memory-save-card:active,.artifact-card:active{
+  transform:scale(.972)!important;
+}
 
 /* Plain 风格图片收藏卡片 */
 .memory-save-card{

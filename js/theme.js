@@ -193,6 +193,13 @@
     var b = ev.target.closest && ev.target.closest(".palette-dot");
     if (!b) return;
     var p = b.dataset.palette || "";
+    if (document.documentElement.classList.contains("ui-plain")) {
+      document.documentElement.classList.remove("ui-plain");
+      try { localStorage.setItem("chat_ui_plain", "0"); } catch (e) {}
+      var pk = document.getElementById("plainKnob"), pb = document.getElementById("plainToggle");
+      if (pk) pk.style.left = "2px";
+      if (pb) pb.style.background = "rgba(120,120,128,.16)";
+    }
     if (p) document.documentElement.dataset.palette = p; else delete document.documentElement.dataset.palette;
     try {
       if (p) localStorage.setItem("chat_palette", p); else localStorage.removeItem("chat_palette");

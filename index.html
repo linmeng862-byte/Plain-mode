@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<script src="demo-api.js"></script>
+<script src="demo-api.js?v=20261216fix"></script>
 <script src="compat.js"></script>
 <meta charset="utf-8">
 <script>(function() {
@@ -47,7 +47,7 @@
 <link rel="icon" href="logo.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="css/home.css?v=20261101diaryfloat">
+<link rel="stylesheet" href="css/home.css?v=20261216fix">
 <link rel="stylesheet" href="css/settings-page.css?v=20261023membak">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -68,15 +68,17 @@
 <script src="js/diary.js?v=20261104xz"></script>
 <script src="js/calendar.js?v=20261104xz"></script>
 <script src="js/gallery.js?v=20261019230341"></script>
-<script src="js/memory.js?v=1789209745"></script>
+<script src="js/memory.js?v=20261216fix"></script>
 <script src="js/mind.js?v=20261013a"></script>
 <script src="js/mcp.js?v=20261019230341"></script>
-<script src="js/kb.js?v=20261104xz"></script>
+<script src="js/kb.js?v=20261216fix"></script>
 <script src="js/workplace.js?v=77"></script>
 
 <script src="js/call.js?v=20261102nosignal"></script>
 <script src="js/render.js?v=20261208nuithink"></script>
-<link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="demo.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/anthropic-cards.css?v=20261216fix">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute">
@@ -1922,7 +1924,7 @@ var _MUSIC_PAUSE_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" width="14" 
 
 function _renderMusicCard(m, parent) {
   if (!m || !m.title || !parent) return;
-  var coverSvg = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect fill="%23DA7756" width="100" height="100"/><circle cx="50" cy="45" r="18" fill="none" stroke="%23fff" stroke-width="3"/><polygon points="44,38 44,52 58,45" fill="%23fff"/></svg>');
+  var coverSvg = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect fill="#141413" width="100" height="100"/><circle cx="50" cy="50" r="34" fill="none" stroke="#faf9f5" stroke-opacity=".18" stroke-width="1.2"/><circle cx="50" cy="50" r="23" fill="none" stroke="#faf9f5" stroke-opacity=".28" stroke-width="1.2"/><circle cx="50" cy="50" r="11" fill="#d97757"/><circle cx="50" cy="50" r="3.2" fill="#faf9f5"/></svg>');
   function coverProxy(u) {
     return u ? assetUrl("/api/music/cover?url=" + encodeURIComponent(u)) : coverSvg;
   }
@@ -8658,7 +8660,7 @@ $("closeMemory").onclick = () => {
   $("memorySearchBar").classList.remove("show");
 };</script>
 
-<script src="js/usage.js?v=20261023a"></script>
+<script src="js/usage.js?v=20261216fix"></script>
 <script>[ "profileSave", "profileSaveMemories", "profileSavePreferences" ].forEach(id => $(id).onclick = async () => {
   try {
     await saveProfile();
@@ -10032,7 +10034,7 @@ function saveToGalleryToast() {
 
 <script src="js/settings.js?v=20261005a"></script>
 
-<script src="js/theme.js?v=20261020early"></script>
+<script src="js/theme.js?v=20261216fix"></script>
 
 <script src="js/settings-page.js?v=20261101thinkoff"></script>
 

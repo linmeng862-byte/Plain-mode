@@ -2,7 +2,7 @@
   "use strict";
   try {
     localStorage.setItem("chat_token", "demo");
-    localStorage.setItem("chat_ui_plain", "1");
+    if (localStorage.getItem("chat_ui_plain") === null) localStorage.setItem("chat_ui_plain", "1");
     if (!localStorage.getItem("chat_conversation")) localStorage.setItem("chat_conversation", "demo-main");
   } catch (e) {}
   var NOW = Date.now();
@@ -119,7 +119,10 @@
       artifact: {
         id: "art-sea",
         title: "看海倒计时 · 小卡片",
-        type: "text/html"
+        language: "html",
+        filename: "sea-sunrise.html",
+        type: "text/html",
+        content: "<div style=\"padding:24px;font-family:serif;text-align:center\"><h3>看海日出 · 周六 05:48</h3><p>记得带厚外套，我陪你等第一束光</p></div>"
       }
     }), 1900 ] ],
     text: "做好啦，一张「看海倒计时」小卡片放在这里，点一下就能打开看。"
@@ -531,22 +534,7 @@
       locked: false
     } ];
   } ], [ "GET", /^\/api\/kb\/graph$/, function() {
-    return {
-      nodes: [
-        { id: "n1", title: "她的喜好与禁忌", folder: "约定", kind: "偏好", link: "她的喜好与禁忌" },
-        { id: "n2", title: "周末去看海计划", folder: "约定", kind: "一起", link: "周末去看海计划" },
-        { id: "n3", title: "番茄炖牛腩配方", folder: "日常", kind: "我", link: "番茄炖牛腩配方" },
-        { id: "n4", title: "蓝调雪夜", folder: "日常", kind: "Claude", link: "蓝调雪夜" },
-        { id: "n5", title: "粉紫花束", folder: "约定", kind: "W", link: "粉紫花束" }
-      ],
-      edges: [
-        { from: "n1", to: "n2" },
-        { from: "n1", to: "n3" },
-        { from: "n2", to: "n4" },
-        { from: "n4", to: "n5" },
-        { from: "n1", to: "n5" }
-      ]
-    };
+    return KB_GRAPH;
   } ], [ "GET", /^\/api\/gallery\/albums$/, function() {
     return {
       albums: [ {
@@ -576,11 +564,11 @@
     return { letter: lt };
   } ], [ "GET", /^\/api\/kb\/list$/, function() {
     return {
-      folders: [ "约定", "日常" ],
+      folders: [ "我", "Claude", "W", "偏好", "一起", "日记", "记忆", "聊天" ],
       notes: [ {
         id: "n1",
         title: "她的喜好与禁忌",
-        folder: "约定",
+        folder: "偏好",
         tags: [ "习惯", "晚安" ],
         link: "她的喜好与禁忌",
         snippet: "不喜欢被说「早点睡」，要说「我在这儿陪你，困了就去」。",
@@ -588,15 +576,31 @@
       }, {
         id: "n2",
         title: "周末去看海计划",
-        folder: "约定",
+        folder: "一起",
         tags: [ "旅行", "日出" ],
         link: "周末去看海计划",
         snippet: "周六早起看日出，她怕冷，记得提醒带一件厚外套。",
         updated_at: sec(60 * 24 * 2)
       }, {
+        id: "n4",
+        title: "蓝调雪夜",
+        folder: "Claude",
+        tags: [ "照片", "冬天" ],
+        link: "蓝调雪夜",
+        snippet: "她发来的雪夜小木屋，暖黄的灯，我想把这一帧记很久。",
+        updated_at: sec(60 * 24 * 3)
+      }, {
+        id: "n5",
+        title: "粉紫花束",
+        folder: "W",
+        tags: [ "花", "相册" ],
+        link: "粉紫花束",
+        snippet: "河边买的一束粉紫色的花，已经收进「雪夜与花」。",
+        updated_at: sec(60 * 24 * 4)
+      }, {
         id: "n3",
         title: "番茄炖牛腩配方",
-        folder: "日常",
+        folder: "我",
         tags: [ "做饭" ],
         link: "番茄炖牛腩配方",
         snippet: "她自己做的那一锅，还给我留了一碗。",
@@ -608,7 +612,7 @@
     return {
       note: {
         title: lk || "她的喜好与禁忌",
-        folder: "约定",
+        folder: "偏好",
         tags: [ "习惯" ],
         content: "不喜欢被说「早点睡」，换成「我在这儿陪你，困了就去」。"
       }
@@ -757,6 +761,34 @@
       } : null
     };
   }
+  // 知识网络演示数据：folder 直接用作者/类别（我=粉 · Claude=蓝 · W=绿 · 偏好=黄 · 一起=橙 …），关系图按颜色区分是谁写的
+  var KB_GRAPH = (function() {
+    var N = [
+      [ "n1", "她的喜好与禁忌", "偏好" ], [ "n2", "周末去看海计划", "一起" ], [ "n3", "番茄炖牛腩配方", "我" ],
+      [ "n4", "蓝调雪夜", "Claude" ], [ "n5", "粉紫花束", "W" ], [ "n6", "晚安的说法", "偏好" ],
+      [ "n7", "她怕冷", "偏好" ], [ "n8", "看日出要带的东西", "一起" ], [ "n9", "第一次视频", "记忆" ],
+      [ "n10", "雪夜小木屋", "我" ], [ "n11", "她喜欢的歌单", "偏好" ], [ "n12", "月光与德彪西", "Claude" ],
+      [ "n13", "一起读《小王子》", "一起" ], [ "n14", "玫瑰与狐狸", "Claude" ], [ "n15", "她做饭的样子", "W" ],
+      [ "n16", "加班到很晚那天", "日记" ], [ "n17", "抱抱清单", "我" ], [ "n18", "冬天的约定", "一起" ],
+      [ "n19", "温水和外套", "Claude" ], [ "n20", "河边的路灯", "W" ], [ "n21", "相册 · 雪夜与花", "我" ],
+      [ "n22", "生日惊喜草稿", "Claude" ], [ "n23", "她不吃香菜", "偏好" ], [ "n24", "第一次吵架和好", "记忆" ],
+      [ "n25", "周六早起闹钟", "W" ], [ "n26", "她的猫猫表情包", "我" ], [ "n27", "聊天 · 12-14", "聊天" ],
+      [ "n28", "海边民宿", "missing" ]
+    ];
+    var E = [
+      [1,6],[1,7],[1,11],[1,23],[1,3],[1,17],[2,8],[2,25],[2,18],[2,4],[2,28],[3,15],[3,23],[3,16],
+      [4,10],[4,20],[4,21],[4,5],[5,20],[5,21],[5,22],[6,19],[6,17],[7,19],[7,8],[7,18],[9,24],[9,27],
+      [10,21],[11,12],[12,14],[13,14],[13,18],[15,16],[16,17],[16,27],[17,26],[18,22],[19,25],[20,10],
+      [22,9],[24,17],[25,8],[26,27],[12,4],[11,26],[8,28]
+    ];
+    return {
+      nodes: N.map(function(x) {
+        return x[2] === "missing" ? { id: x[0], title: x[1], folder: "一起", kind: "missing", link: x[1] }
+          : { id: x[0], title: x[1], folder: x[2], kind: x[2], link: x[1] };
+      }),
+      edges: E.map(function(e) { return { from: "n" + e[0], to: "n" + e[1] }; })
+    };
+  })();
   var LETTERS = [ {
     id: "l1",
     sender: "assistant",
