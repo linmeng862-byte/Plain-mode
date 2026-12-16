@@ -1,0 +1,11 @@
+{
+  "name": "Plain",
+  "short_name": "Plain",
+  "description": "Plain mode — a quiet, official-style chat front end",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F9F9F7",
+  "theme_color": "#F9F9F7",
+  "orientation": "portrait-primary",
+  "icons": []
+}

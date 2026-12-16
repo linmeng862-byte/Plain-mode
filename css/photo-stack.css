@@ -1,0 +1,54 @@
+
+.pstack-stage {
+  position: relative;
+  isolation: isolate;           
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: grab;
+}
+.pstack-stage:active { cursor: grabbing; }
+.pstack-card {
+  position: absolute;
+  inset: 0;
+  background: transparent;      
+  border-radius: 14px;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, .14);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .32s cubic-bezier(.2, .7, .3, 1), opacity .3s;
+}
+.pstack-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;            
+  pointer-events: none;
+  transform: scale(1.04);       
+}
+.pstack-badge {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 120;
+  background: rgba(0, 0, 0, .45);
+  color: #fff;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  pointer-events: none;
+  font-family: -apple-system, system-ui, sans-serif;
+}
+.photo-stack-host{display:flex;justify-content:flex-end;width:100%;margin:2px 0 4px;padding-right:32px}
+.photo-stack-host.is-left{justify-content:flex-start;padding-right:0;padding-left:32px}
+.user-images.stack-collapsed,.claude-images.stack-collapsed{display:none}
+.claude-images{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end}
+.stack-collapse-btn{display:inline-flex;align-items:center;gap:4px;align-self:flex-end;
+  margin:2px 2px 4px;padding:4px 10px;border:1px solid var(--border);border-radius:999px;
+  background:var(--bg-surface);color:var(--text-secondary);
+  font:500 12px/1 var(--font-sans);cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:background .18s,color .18s}
+.stack-collapse-btn:hover{background:var(--bg-sunken);color:var(--text-primary)}
+.stack-collapse-btn:active{transform:scale(.96)}
+.stack-collapse-btn.is-left{align-self:flex-start}
