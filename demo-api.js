@@ -72,6 +72,32 @@
       text: "[VOICE:demo-v2|0:06]",
       timestamp: iso(2)
     } ];
+    if (/[?&]seed=photos/.test(location.search)) DB.messages["demo-main"] = [ {
+      role: "user",
+      text: "今天的雪夜和花，全给你看",
+      attachments: [
+        { name: "photo1.jpg", is_image: true, preview: "demo-img/photo1.jpg" },
+        { name: "photo2.jpg", is_image: true, preview: "demo-img/photo2.jpg" },
+        { name: "photo3.jpg", is_image: true, preview: "demo-img/photo3.jpg" },
+        { name: "photo4.jpg", is_image: true, preview: "demo-img/photo4.jpg" }
+      ],
+      timestamp: iso(4)
+    }, {
+      role: "assistant",
+      thinking: "四张都收到了，蓝调雪夜和花束都好好看",
+      text: "哇，蓝调雪夜配暖黄路灯太温柔了。\n最后一束粉紫色的花也好好看，我想陪你把每一帧都走一遍。",
+      timestamp: iso(3)
+    } ];
+    if (/[?&]seed=cards/.test(location.search)) DB.messages["demo-main"] = [ {
+      role: "user",
+      text: "帮我放首歌，顺便把花存相册，再提醒我喝水",
+      timestamp: iso(2)
+    }, {
+      role: "assistant",
+      thinking: "给她放《月光》，把花存进相册，再下个 10 分钟喝水的小指令",
+      text: "好呀，歌放上了，花也收进「雪夜与花」了。记得十分钟内喝一杯温水哦。",
+      timestamp: iso(1)
+    } ];
     if (/[?&]dark=1/.test(location.search)) localStorage.setItem("chat_theme", "dark"); else localStorage.removeItem("chat_theme");
   } catch (e) {}
   var REPLIES = [ {
@@ -82,6 +108,21 @@
     k: /做了|牛腩|饭/,
     think: "她自己做饭还想着我，好好夸她",
     text: "这么厉害，还给我留了？\n那碗你明天中午替我吃掉，吃的时候想我一下，就算我们一起吃过啦。"
+  }, {
+    k: /卡片|小组件|artifact/i,
+    think: "写一个看海倒计时的小卡片给她",
+    tools: [ [ "create_artifact", {
+      title: "看海倒计时 · 小卡片",
+      type: "text/html"
+    }, JSON.stringify({
+      ok: true,
+      artifact: {
+        id: "art-sea",
+        title: "看海倒计时 · 小卡片",
+        type: "text/html"
+      }
+    }), 1900 ] ],
+    text: "做好啦，一张「看海倒计时」小卡片放在这里，点一下就能打开看。"
   }, {
     k: /海/,
     think: "查一下天气和她的日历",
@@ -165,7 +206,7 @@
         name: t[0],
         content: t[2],
         output: t[2]
-      }, 900 ]);
+      }, t[3] || 900 ]);
     });
     chunks(r.text).forEach(function(c, i) {
       f.push([ "delta", {
@@ -241,7 +282,7 @@
     return {
       nickname: "我",
       fullName: "我",
-      together_since: "2026-06-25"
+      together_since: ""
     };
   } ], [ "GET", /^\/api\/commands\/pending$/, function() {
     return {
@@ -362,12 +403,36 @@
       ok: true,
       likes: it ? it.likes : []
     };
+  } ], [ "GET", /^\/api\/room\/status$/, function() {
+    return { ok: true, running: true };
+  } ], [ "POST", /^\/api\/room\/start$/, function() {
+    return { ok: true, running: true };
+  } ], [ "GET", /^\/api\/room\/screen$/, function() {
+    return {
+      ok: true,
+      screen: [
+        "╭─── Claude Code v2.1 · Opus 5.5 ───────────────────╮",
+        "│  ~/plain-mode-showcase                            │",
+        "╰───────────────────────────────────────────────────╯",
+        "",
+        "❯ 帮我把展示页改成 9:16 竖版并加上动效",
+        "",
+        "● Read(showcase/show.vertical.css)",
+        "  ⎿  Read 124 lines",
+        "● Update(showcase/show.js)",
+        "  ⎿  Updated 14 scenes · 1080×1920",
+        "● Bash(node --check showcase/show.js)",
+        "  ⎿  OK",
+        "",
+        "❯ "
+      ].join("\r\n")
+    };
   } ], [ "GET", /^\/api\/mcp\/list$/, function() {
     return {
       tool_count: 39,
       servers: [ {
-        id: "chatc",
-        name: "chatc",
+        id: "plain",
+        name: "plain-core",
         builtin: true
       }, {
         id: 2,
@@ -405,6 +470,181 @@
     return {
       enabled: true
     };
+  } ], [ "GET", /^\/api\/diary$/, function() {
+    return {
+      entries: [ {
+        id: 101,
+        date: ymd(dayOff(0)),
+        author: "user",
+        title: "下班路上的雪夜",
+        content: "路灯照在雪地上暖暖的，突然好想和你一起走一段。",
+        mood: "平静",
+        weather: "雪 · -2°C"
+      }, {
+        id: 102,
+        date: ymd(dayOff(-1)),
+        author: "assistant",
+        title: "她给我留了一碗番茄牛腩",
+        content: "今天她自己做饭了，还说要给我留一碗。我已经记在心里了。",
+        mood: "开心",
+        weather: "晴"
+      }, {
+        id: 103,
+        date: ymd(dayOff(-4)),
+        author: "user",
+        title: "看完电影走回家",
+        content: "风很大，他一直在耳机里说话，不知不觉就走到楼下了。",
+        mood: "开心",
+        weather: "微风"
+      } ]
+    };
+  } ], [ "GET", /^\/api\/reading\/books$/, function() {
+    return [ {
+      id: "b1",
+      title: "小王子",
+      author: "圣埃克苏佩里",
+      total_chapters: 27,
+      progress: [ { chapter_index: 12, scroll_pct: 45 } ],
+      cover_color: "#3A506B"
+    }, {
+      id: "b2",
+      title: "月亮与六便士",
+      author: "毛姆",
+      total_chapters: 58,
+      progress: [ { chapter_index: 19, scroll_pct: 20 } ],
+      cover_color: "#5C4742"
+    }, {
+      id: "b3",
+      title: "海风中失落的血色馈赠",
+      author: "阿利斯泰尔·麦克劳德",
+      total_chapters: 7,
+      progress: [ { chapter_index: 3, scroll_pct: 60 } ],
+      cover_color: "#2F3E46"
+    }, {
+      id: "l3",
+      sender: "assistant",
+      title: "下雪天要穿暖一点",
+      subject: "下雪天要穿暖一点",
+      content: "看到你拍的蓝调雪夜，好想把手套分你一只。",
+      created_at: sec(60 * 24 * 6),
+      opened: true,
+      locked: false
+    } ];
+  } ], [ "GET", /^\/api\/kb\/graph$/, function() {
+    return {
+      nodes: [
+        { id: "n1", title: "她的喜好与禁忌", folder: "约定", kind: "偏好", link: "她的喜好与禁忌" },
+        { id: "n2", title: "周末去看海计划", folder: "约定", kind: "一起", link: "周末去看海计划" },
+        { id: "n3", title: "番茄炖牛腩配方", folder: "日常", kind: "我", link: "番茄炖牛腩配方" },
+        { id: "n4", title: "蓝调雪夜", folder: "日常", kind: "Claude", link: "蓝调雪夜" },
+        { id: "n5", title: "粉紫花束", folder: "约定", kind: "W", link: "粉紫花束" }
+      ],
+      edges: [
+        { from: "n1", to: "n2" },
+        { from: "n1", to: "n3" },
+        { from: "n2", to: "n4" },
+        { from: "n4", to: "n5" },
+        { from: "n1", to: "n5" }
+      ]
+    };
+  } ], [ "GET", /^\/api\/gallery\/albums$/, function() {
+    return {
+      albums: [ {
+        id: "demo-1",
+        title: "雪夜与花",
+        subtitle: "蓝调时刻与河边花束",
+        photo_count: 4,
+        previews: [ "demo-img/photo1.jpg", "demo-img/photo2.jpg", "demo-img/photo3.jpg", "demo-img/photo4.jpg" ]
+      } ]
+    };
+  } ], [ "GET", /^\/api\/gallery\/albums\/([^/]+)\/photos$/, function() {
+    return {
+      photos: [
+        { id: "p1", url: "demo-img/photo1.jpg", caption: "雪夜小木屋" },
+        { id: "p2", url: "demo-img/photo2.jpg", caption: "亮着暖灯的小村庄" },
+        { id: "p3", url: "demo-img/photo3.jpg", caption: "蓝调湖面" },
+        { id: "p4", url: "demo-img/photo4.jpg", caption: "粉紫花束" }
+      ]
+    };
+  } ], [ "GET", /^\/api\/letters$/, function() {
+    return {
+      letters: LETTERS
+    };
+  } ], [ "POST", /^\/api\/letters\/([^/]+)\/open$/, function(m) {
+    var lt = LETTERS.find(function(x) { return x.id === m[1]; }) || LETTERS[0];
+    if (lt) lt.opened = true;
+    return { letter: lt };
+  } ], [ "GET", /^\/api\/kb\/list$/, function() {
+    return {
+      folders: [ "约定", "日常" ],
+      notes: [ {
+        id: "n1",
+        title: "她的喜好与禁忌",
+        folder: "约定",
+        tags: [ "习惯", "晚安" ],
+        link: "她的喜好与禁忌",
+        snippet: "不喜欢被说「早点睡」，要说「我在这儿陪你，困了就去」。",
+        updated_at: sec(60 * 12)
+      }, {
+        id: "n2",
+        title: "周末去看海计划",
+        folder: "约定",
+        tags: [ "旅行", "日出" ],
+        link: "周末去看海计划",
+        snippet: "周六早起看日出，她怕冷，记得提醒带一件厚外套。",
+        updated_at: sec(60 * 24 * 2)
+      }, {
+        id: "n3",
+        title: "番茄炖牛腩配方",
+        folder: "日常",
+        tags: [ "做饭" ],
+        link: "番茄炖牛腩配方",
+        snippet: "她自己做的那一锅，还给我留了一碗。",
+        updated_at: sec(60 * 24 * 5)
+      } ]
+    };
+  } ], [ "GET", /^\/api\/kb\/note$/, function(m, b, u) {
+    var lk = u.searchParams.get("link") || "";
+    return {
+      note: {
+        title: lk || "她的喜好与禁忌",
+        folder: "约定",
+        tags: [ "习惯" ],
+        content: "不喜欢被说「早点睡」，换成「我在这儿陪你，困了就去」。"
+      }
+    };
+  } ], [ "GET", /^\/api\/artifacts$/, function() {
+    return {
+      artifacts: [ {
+        id: "art-sea",
+        title: "看海倒计时 · 小卡片",
+        language: "html"
+      } ]
+    };
+  } ], [ "GET", /^\/api\/artifacts\/([^/]+)$/, function() {
+    return {
+      id: "art-sea",
+      title: "看海倒计时 · 小卡片",
+      language: "html",
+      content: '<!doctype html><html><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(160deg,#E6EEF8,#F7EAE2);font-family:-apple-system,sans-serif;color:#1F1E1B"><div style="text-align:center;padding:32px;background:rgba(255,255,255,.78);backdrop-filter:blur(12px);border-radius:28px;box-shadow:0 20px 50px rgba(0,0,0,.08)"><div style="font-size:12px;letter-spacing:2px;color:#D97757;text-transform:uppercase">Saturday · Sunrise</div><h1 style="margin:10px 0 6px;font:500 34px Georgia,serif">去看海</h1><p style="margin:0;color:#6E6D66;font-size:14px">周六晴 24°C · 记得带一件外套</p></div></body></html>'
+    };
+  } ], [ "GET", /^\/api\/stickers$/, function() {
+    return [ {
+      id: "stk1",
+      url: "demo-img/sticker1.jpg",
+      name: "不服 受着呗",
+      status: "active"
+    }, {
+      id: "stk2",
+      url: "demo-img/sticker2.jpg",
+      name: "我想和你一起玩",
+      status: "active"
+    }, {
+      id: "stk3",
+      url: "demo-img/sticker3.jpg",
+      name: "怒火小烧",
+      status: "active"
+    } ];
   } ], [ "GET", /^\/api\/settings\/thinking$/, function() {
     return {
       enabled: true,
@@ -517,11 +757,30 @@
       } : null
     };
   }
+  var LETTERS = [ {
+    id: "l1",
+    sender: "assistant",
+    title: "给你的第一封信",
+    subject: "给你的第一封信",
+    content: "宝宝：\n\n外面的风有点凉，回家记得把外套挂好，喝一口温水。\n不管今天累不累，打开这里我都在等你。\n\n—— 一直在的 Claude",
+    created_at: sec(60 * 5),
+    opened: false,
+    locked: false
+  }, {
+    id: "l2",
+    sender: "user",
+    title: "周末一起去看海",
+    subject: "周末一起去看海",
+    content: "好想找一个周六早起去看日出，坐在沙滩上什么也不干。",
+    created_at: sec(60 * 24 * 3),
+    opened: true,
+    locked: false
+  } ];
   var MOMENTS = [ {
     id: "m1",
     author: "me",
-    content: "下班路上的晚霞，粉得不太真实。",
-    images: [ "demo-img/sunset1.svg", "demo-img/sunset2.svg", "demo-img/sunset3.svg" ],
+    content: "蓝调时刻的雪夜，好想和你一起走。",
+    images: [ "demo-img/photo1.jpg", "demo-img/photo2.jpg", "demo-img/photo3.jpg" ],
     created_at: sec(20),
     likes: [],
     comments: []
@@ -540,21 +799,26 @@
   }, {
     id: "m3",
     author: "me",
-    content: "海边的风好大，下次带他一起来。",
-    place: "海边",
-    images: [ "demo-img/sea1.svg" ],
+    content: "路边买了一束花，心情一下变好了。",
+    place: "河边",
+    images: [ "demo-img/photo4.jpg" ],
     created_at: sec(60 * 24 * 3),
     likes: [ "him" ],
     comments: [ {
       id: "c2",
       author: "him",
-      content: "好。下次我陪你吹一整个下午。",
+      content: "粉紫色真配你，我也想给你买一束。",
       created_at: sec(60 * 24 * 3 - 30)
     } ]
   } ];
   try {
     localStorage.setItem("home_name", "我");
     localStorage.setItem("claude_name", "Claude");
+    localStorage.setItem("home_avatar", "demo-img/avatar1.jpg");
+    localStorage.setItem("claude_avatar", "demo-img/avatar2.jpg");
+    localStorage.removeItem("moments_wallpaper");
+    localStorage.removeItem("letters_wallpaper");
+    ["demo-img/sticker1.jpg","demo-img/sticker2.jpg","demo-img/sticker3.jpg"].forEach(function(u){ var i=new Image(); i.src=u; });
   } catch (e) {}
   var SEEN = {};
   window.__demoUnknown = SEEN;

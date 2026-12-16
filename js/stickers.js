@@ -57,7 +57,7 @@ async function loadStickers() {
   }
   grid.innerHTML = _stkList.map(function(s) {
     var badge = s.status === "processing" ? '<span style="position:absolute;left:3px;bottom:3px;background:rgba(0,0,0,.55);color:#fff;font:10px var(--font-sans);padding:2px 5px;border-radius:6px">识别中</span>' : s.status === "failed" ? '<span style="position:absolute;left:3px;bottom:3px;background:#E54D2E;color:#fff;font:10px var(--font-sans);padding:2px 5px;border-radius:6px">待补充</span>' : "";
-    return '<div style="position:relative;aspect-ratio:1;min-width:0" data-stk-id="' + escHtml(s.id) + '">' + '<img src="' + escHtml(assetUrl(s.url)) + '" loading="lazy" alt="' + escHtml(s.name || "") + '"' + ' style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:8px;cursor:pointer;background:var(--bg-sunken)">' + badge + "</div>";
+    return '<div style="position:relative;aspect-ratio:1;min-width:0" data-stk-id="' + escHtml(s.id) + '">' + '<img src="' + escHtml(assetUrl(s.url)) + '" alt="' + escHtml(s.name || "") + '"' + ' style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:8px;cursor:pointer;background:var(--bg-sunken)">' + badge + "</div>";
   }).join("");
 }
 

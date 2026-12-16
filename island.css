@@ -1,0 +1,30 @@
+/* Plain Mode · 灵动岛网页演示组件（番茄钟 / 小任务 / 通话 / 音乐） */
+.pm-isl-wrap{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:120;pointer-events:auto}
+.pm-isl{min-width:124px;height:36px;border-radius:20px;background:#000;color:#fff;display:flex;align-items:center;gap:10px;padding:0 12px 0 10px;overflow:hidden;cursor:pointer;
+  box-shadow:0 12px 28px -10px rgba(0,0,0,.45);
+  transition:width .55s cubic-bezier(.3,1.4,.5,1),height .55s cubic-bezier(.3,1.4,.5,1),min-width .55s cubic-bezier(.3,1.4,.5,1),border-radius .5s,padding .4s}
+.pm-isl.wide{min-width:210px}
+.pm-isl.exp{min-width:336px;height:118px;border-radius:30px;padding:14px 18px}
+.pm-isl .i-l{flex:none;display:grid;place-items:center;width:28px;height:22px}
+.pm-isl .i-l.i-crab{width:34px;height:26px}
+.pm-isl .i-crab svg{image-rendering:pixelated;overflow:visible}
+.pm-isl .i-l svg{width:100%;height:100%;display:block}
+.pm-isl .i-r{margin-left:auto;font:600 13px -apple-system,BlinkMacSystemFont,'SF Pro Text',sans-serif;white-space:nowrap;display:flex;gap:6px;align-items:center;font-variant-numeric:tabular-nums}
+.pm-isl .ok-c{border-radius:50%;background:#34C759;padding:3px}
+.pm-isl .art{border-radius:22%;background:linear-gradient(150deg,#f3c1cf,#8a7fb0)}
+.pm-isl .wv{display:flex;align-items:center;gap:2px;height:16px}
+.pm-isl .wv i{width:3px;border-radius:2px;background:#fff;animation:pmWv .8s ease-in-out infinite alternate}
+.pm-isl .wv.g i{background:#34C759}.pm-isl .wv.p i{background:#F3A7BE}
+@keyframes pmWv{from{height:18%}to{height:100%}}
+.pm-isl .ix{width:100%}
+.pm-isl .ix-top{display:flex;align-items:center;gap:10px}
+.pm-isl .ix-ic{width:36px;height:36px;flex:none;display:grid;place-items:center}
+.pm-isl .ix-ic svg{width:100%;height:100%}
+.pm-isl .ix-k{font:600 14px/1.2 -apple-system,sans-serif}.pm-isl .ix-s{font:400 11px/1.2 -apple-system,sans-serif;color:rgba(255,255,255,.58);margin-top:3px}
+.pm-isl .ix-big{margin-left:auto;font:600 26px/1 -apple-system,sans-serif;font-variant-numeric:tabular-nums}
+.pm-isl .ix-bar{height:5px;border-radius:3px;background:rgba(255,255,255,.16);overflow:hidden;margin-top:14px}
+.pm-isl .ix-bar i{display:block;height:100%;border-radius:3px;transition:width .6s}
+.pm-isl .ix-btns{display:flex;gap:8px;margin-top:12px}
+.pm-isl .ix-btns span{flex:1;height:30px;border-radius:15px;background:rgba(255,255,255,.15);display:grid;place-items:center;font:500 12px/1 -apple-system,sans-serif;cursor:pointer;transition:transform .15s}
+.pm-isl .ix-btns .ok{background:#7CC4FF;color:#06223A;font-weight:600}
+.pm-isl .ix-btns span:active{transform:scale(.94)}

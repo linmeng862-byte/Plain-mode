@@ -1,4 +1,55 @@
+.home-nav-item[data-page="travel"],.home-nav-item[data-page="mind"],#atrioBtn,#openRoomNav,#openCamera{display:none!important}
+#todoTopBtn,#ledgerTopBtn,#capsuleGroup .capsule-divider,#moreForest,#moreVinyl,#moreCoupons{display:none!important}
+.drawer-ombre-section>div:has(#chatWallBack),#chatWallFile{display:none!important}
 
-.clawd-mini,.clawd-bulb,.clawd-on-card{display:none!important}
-.home-nav-item[data-page="travel"],#atrioBtn,#openRoomNav,#openCamera{display:none!important}
-#todoTopBtn,#ledgerTopBtn,#capsuleGroup .capsule-divider{display:none!important}
+/* Plain 风格图片收藏卡片 */
+.memory-save-card{
+  width:100%!important;max-width:none!important;margin:8px 0!important;
+  border-radius:16px!important;
+  background:rgba(31,30,27,.03)!important;
+  border:1px solid rgba(31,30,27,.09)!important;
+  box-shadow:none!important;
+  padding:12px 14px!important;
+}
+.memory-save-card:hover{background:rgba(31,30,27,.05)!important;box-shadow:none!important}
+.memory-save-card .ms-label{
+  padding:0 0 8px!important;font-size:11px!important;font-weight:600!important;
+  letter-spacing:.06em!important;color:var(--text-secondary,#73716A)!important;gap:6px!important;
+}
+.memory-save-card .ms-label::before{
+  content:"";width:6px;height:6px;border-radius:50%;background:#D97757;flex:none;
+}
+.memory-save-card .ms-label::after{display:none!important}
+.memory-save-card .ms-body{padding:0!important;gap:12px!important;align-items:center!important}
+.memory-save-card .ms-thumb-wrap,.memory-save-card .ms-thumb,.memory-save-card .ms-thumb-icon{
+  width:52px!important;height:52px!important;border-radius:10px!important;
+}
+.memory-save-card .ms-thumb{box-shadow:0 0 0 1px rgba(0,0,0,.06)!important}
+.memory-save-card .ms-thumb-badge{display:none!important}
+.memory-save-card .ms-title{
+  font-size:14.5px!important;font-weight:600!important;color:var(--text-primary,#1F1E1B)!important;letter-spacing:-.01em!important;
+}
+.memory-save-card .ms-subtitle{
+  font-size:12.5px!important;color:var(--text-secondary,#6E6D66)!important;margin-top:3px!important;
+}
+.memory-save-card .ms-date{font-size:11px!important;color:var(--text-faint,#9B988F)!important;margin-top:3px!important}
+.memory-save-card .ms-footer{
+  padding:8px 0 0!important;margin-top:8px!important;
+  border-top:1px solid rgba(31,30,27,.06)!important;
+  font-size:11px!important;color:var(--text-faint,#9B988F)!important;
+}
+.memory-save-card .ms-star{color:#D97757!important}
+html[data-theme="dark"] .memory-save-card{
+  background:rgba(255,255,255,.04)!important;border-color:rgba(255,255,255,.1)!important;
+}
+html[data-theme="dark"] .memory-save-card .ms-title{color:#F5F4EF!important}
+html[data-theme="dark"] .memory-save-card .ms-footer{border-top-color:rgba(255,255,255,.08)!important}
+
+/* Books 页面对齐 Plain 风格 */
+#booksPanel{
+  --books-bg:#F6F4EF;--books-card:#FFFFFF;--books-text:#1F1E1B;--books-muted:#6E6D66;--books-faint:#9B988F;
+  background:#F6F4EF!important;
+}
+#booksPanel .bs-tab.active{background:#1F1E1B!important;color:#fff!important}
+#booksPanel #bsNavAnno,#booksPanel #bsNavShelf{border-radius:18px!important}
+#booksPanel>div:last-child>div{background:#1F1E1B!important}

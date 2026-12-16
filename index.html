@@ -315,7 +315,7 @@
         <span class="home-together-num" id="homeTogetherDays">0</span>
         <span class="home-together-label">天</span>
       </div>
-      <div class="home-since">SINCE 2026 · 06 · 25</div>
+      <div class="home-since">SINCE —</div>
     </div>
     
     <nav class="home-nav" aria-label="房间">
@@ -969,7 +969,7 @@
       <span class="attach-web-search-icon">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 019.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
       </span>
-      <span class="attach-web-search-label">花园叫醒</span>
+      <span class="attach-web-search-label">唤醒桥</span>
       <span class="attach-web-search-status" id="attachGardenWakeStatus">Off</span>
       <label class="attach-toggle" onclick="event.stopPropagation()">
         <input type="checkbox" id="attachGardenWakeToggle" onchange="_setGardenWake(this.checked)">
@@ -5680,6 +5680,8 @@ function _mountPhotoStack(imagesRow, items, align) {
     }), {
       onTap: expand
     });
+    host._pstack = st;
+    host._expand = expand;
     st.cards.forEach(function(c, i) {
       var it = items[i];
       if (!it || it.src || !it.lazyAtt) return;
@@ -9509,10 +9511,8 @@ function _selectDate(dateStr, opt) {
   try {
     if (typeof refreshHomeWeather === "function") refreshHomeWeather();
   } catch (e) {}
-  var since = new Date(2026, 5, 25);
-  var daysTogether = Math.floor((d - since) / (1e3 * 60 * 60 * 24));
   var ht = $("homeTogetherDays");
-  if (ht) ht.textContent = daysTogether;
+  if (ht) ht.textContent = "—";
   try {
     var r = await api("/api/profile");
     var p = (await r.json()).profile;
